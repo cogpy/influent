@@ -165,11 +165,11 @@ The evidence for this matter runs to roughly 10 TB across hundreds of repositori
 
 Influent shows the case's transaction flows, so its notes and pull requests can restate case findings. Claims withdrawn or corrected in cogpy/ad-res-j7 are now checked in this repository too.
 
-- **Register**: `docs/strategic/WITHDRAWN_CLAIMS_REGISTER.json`, a mirror of ad-res-j7's (32 claims, updated 2026-11-25). ad-res-j7 is canonical: add a claim there first, then copy it here. This copy differs only in `mirror_of` and in one `allow_paths` entry (`scripts/add_withdrawn_banners.py`).
+- **Register**: `docs/strategic/WITHDRAWN_CLAIMS_REGISTER.json`, a mirror of ad-res-j7's (32 claims, updated 2026-11-28). ad-res-j7 is canonical: add a claim there first, then copy it here. This copy differs only in `mirror_of` and in one `allow_paths` entry (`scripts/add_withdrawn_banners.py`).
 - **Guard**: `.github/workflows/withdrawn-claims-guard.yml` runs `python3 scripts/check_withdrawn_claims.py --diff origin/master` on every pull request to `master`. It fails if an added line repeats a registered claim.
 - **What passes**: a line that cites the claim as withdrawn or corrected (for example "withdrawn", "corrected", `~~struck~~`, ⛔).
 - **Linting**: the two scripts are byte-identical copies of ad-res-j7's, and the register is its mirror. None of the three is reformatted here, so `.github/workflows/super-linter.yml` leaves those three paths out (`FILTER_REGEX_EXCLUDE`).
-- **Existing copies**: `python3 scripts/check_withdrawn_claims.py --report` found none in the tracked files at `bf7cd9a` (29 Nov 2026). If one appears, `python3 scripts/add_withdrawn_banners.py --apply` banners the file that carries it.
+- **Existing copies**: `python3 scripts/check_withdrawn_claims.py --report` found none on 29 Nov 2026. It was run without ripgrep, so that every tracked file was read, hidden folders included. If one appears, `python3 scripts/add_withdrawn_banners.py --apply` banners the file that carries it.
 
 The corrections most likely to matter when drawing money flows (each is in the register with its source):
 

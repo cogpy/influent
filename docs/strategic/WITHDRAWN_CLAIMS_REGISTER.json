@@ -1,7 +1,7 @@
 {
   "description": "Claims that were withdrawn or refuted after verification. scripts/check_withdrawn_claims.py fails any pull request that adds a line repeating one of them. A line is allowed when it cites the claim as withdrawn or corrected (see allow_line_markers), or sits on a verbatim or archive path (see allow_paths). Each claim carries must_match and must_not_match. The script refuses to run when a pattern misses a must_match form or matches a must_not_match correction. Add a claim here the day it is withdrawn, with both lists.",
-  "updated": "2026-11-25",
-  "mirror_of": "cogpy/ad-res-j7 docs/strategic/WITHDRAWN_CLAIMS_REGISTER.json (2026-11-25). ad-res-j7 is canonical: add claims there first, then copy.",
+  "updated": "2026-11-28",
+  "mirror_of": "cogpy/ad-res-j7 docs/strategic/WITHDRAWN_CLAIMS_REGISTER.json (2026-11-28). ad-res-j7 is canonical: add claims there first, then copy.",
   "allow_line_markers": "(?i)withdrawn|refuted|\\bfalse\\b|corrected|correction|superseded|do not plead|don.t plead|do not cite|do not repeat|not established|\\bnot a director|struck|~~|⛔|if .{0,20}does(n.t| not) use|not (?:shown to be )?an extraction",
   "exemption_must_not_match": [
     "The R10.6M extraction was restated by counsel."
@@ -67,10 +67,11 @@
     },
     {
       "id": "ketoni-debt",
-      "pattern": "(?i)ketoni[^.\\n]{0,40}\\b(owes|owing)\\b|both ends of (the )?R18[.,]685|ketoni[^.\\n]{0,40}(?<!not a )(?<!debt or )payout|R(18[.,]685|23[.,]165|28[.,]73)M?\\s+(Ketoni\\s+)?payout",
+      "pattern": "(?i)ketoni[^.\\n]{0,40}\\b(owes|owing)\\b|both ends of (the )?R18[.,]685|ketoni[^.\\n]{0,40}(?<!not a )(?<!debt or )payout|R\\s?(18[.,]685|23[.,]165|28[.,]73)M?\\s+(Ketoni\\s+)?payout",
       "must_match": [
         "Ketoni owes R18.685M to the trust.",
-        "Bantjies controls both ends of the R18.685M transaction."
+        "Bantjies controls both ends of the R18.685M transaction.",
+        "T-Months = Months relative to May 2026 Ketoni ZAR 18.685M payout (T-0)"
       ],
       "must_not_match": [
         "R18,685,000 is the year-1 call-option price, not a debt or payout."

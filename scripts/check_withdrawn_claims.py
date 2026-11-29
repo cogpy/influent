@@ -19,9 +19,11 @@ Key features:
 - --root DIR / --register FILE: scan another repository against this (or another) register
 """
 import argparse
+import ast
 import collections
 import fnmatch
 import json
+import os
 import re
 import subprocess
 import sys
@@ -124,9 +126,17 @@ def path_checked(path, reg):
 
 
 def struck_lines(path):
-    """Line numbers inside a ~~strikethrough~~ that spans lines (reset at blank lines)."""
+    """Line numbers inside a ~~strikethrough~~ that spans prose lines."""
     struck, inside = set(), False
+    opener = None
     for no, text in read_lines(path):
+        marker = fence_boundary(text, opener)
+        if marker:
+            opener = None if opener else marker[1]
+            inside = False
+            continue
+        if opener:
+            continue
         if not text.strip():
             inside = False
             continue
@@ -151,8 +161,21 @@ def violations(path, lines, claims, allow):
 
 
 BLOCK_START = re.compile(r"\s*([-*+]|\d+[.)]|#+)\s")  # a list item or heading starts a new unit
-BOX_DRAWING = set("│┌┐└┘├┤┬┴┼▼▲►◄─")  # a fenced diagram, as opposed to a code sample
+BOX_DRAWING = re.compile(r"[\u2500-\u257f▼▲►◄]")
 BOX_ROW = re.compile(r"^\s*[│┃║]\s*(.*?)\s*[│┃║]\s*$")  # a row inside a drawn box: │ text │
+FENCE = re.compile(r"^(`{3,}|~{3,})(.*)$")
+
+
+def fence_boundary(text, opener):
+    marker = FENCE.match(text.strip())
+    if not marker:
+        return None
+    run, info = marker.groups()
+    if opener:
+        return marker if run[0] == opener[0] and len(run) >= len(opener) and not info else None
+    if run[0] == "`" and "`" in info:
+        return None
+    return marker
 
 
 def joinable(text):
@@ -168,14 +191,14 @@ def prose_runs(lines):
     box-drawing character). Those lines are not joined with the prose outside the
     fence. Plain code is left out: joining it glues unrelated statements.
     """
-    paragraphs, run, fence, in_fence = [], [], [], False
+    paragraphs, run, fence, opener = [], [], [], None
 
     def flush(buf):
         paragraphs.append(buf)
         return []
 
     def flush_fence():
-        if any(any(ch in BOX_DRAWING for ch in text) for _, text in fence):
+        if any(BOX_DRAWING.search(text) for _, text in fence):
             sub = []
             for no, text in fence:
                 row = BOX_ROW.match(text)
@@ -197,23 +220,24 @@ def prose_runs(lines):
             paragraphs.append(sub)
 
     for no, text in lines:
-        if text.strip().startswith("```"):
-            if in_fence:
+        marker = fence_boundary(text, opener)
+        if opener:
+            if marker:
                 flush_fence()
                 fence = []
-                in_fence = False
+                opener = None
             else:
-                run = flush(run)
-                in_fence = True
+                fence.append((no, text))
             continue
-        if in_fence:
-            fence.append((no, text))
+        if marker:
+            run = flush(run)
+            opener = marker[1]
             continue
         if not joinable(text) or BLOCK_START.match(text):
             run = flush(run)
         if joinable(text):
             run.append((no, text.strip()))
-    if in_fence:
+    if opener:
         flush_fence()
     paragraphs.append(run)
     return paragraphs
@@ -253,15 +277,23 @@ def wrapped_violations(path, wanted, claims, allow, struck):
 
 def added_lines(base):
     """Map path -> [(line_no, text)] for lines added relative to base."""
-    out = subprocess.run(["git", "-C", str(ROOT), "diff", "--unified=0", "--no-color", f"{base}...HEAD"],
+    out = subprocess.run(["git", "-C", str(ROOT), "-c", "core.quotePath=true", "diff",
+                          "--unified=0", "--no-color", "--dst-prefix=b/", f"{base}...HEAD"],
                          capture_output=True, text=True, check=True).stdout
-    added, path, no = collections.defaultdict(list), None, 0
-    for line in out.splitlines():
-        if line.startswith("+++ "):
-            path = line[6:] if line.startswith("+++ b/") else None
-        elif line.startswith("@@"):
+    added, path, no = collections.defaultdict(list), None, None
+    for line in out.split("\n"):
+        if line.startswith("diff --git "):
+            path, no = None, None
+        elif line.startswith("+++ ") and no is None:
+            name = line[4:]
+            if name.endswith("\t"):
+                name = name[:-1]
+            if name.startswith('"'):
+                name = os.fsdecode(ast.literal_eval("b" + name))
+            path = name[2:] if name.startswith("b/") else None
+        elif line.startswith("@@ "):
             no = int(re.search(r"\+(\d+)", line).group(1))
-        elif path and line.startswith("+"):
+        elif path and no is not None and line.startswith("+"):
             added[path].append((no, line[1:]))
             no += 1
     return added
