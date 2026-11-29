@@ -27,3 +27,6 @@ jobs:
           VALIDATE_ALL_CODEBASE: false
           DEFAULT_BRANCH: "master"
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # The withdrawn-claims register and its two scripts mirror cogpy/ad-res-j7, which is canonical.
+          # They are not reformatted here, so these three paths are left out of linting.
+          FILTER_REGEX_EXCLUDE: '.*/(docs/strategic/WITHDRAWN_CLAIMS_REGISTER\.json|scripts/(check_withdrawn_claims|add_withdrawn_banners)\.py)$'
