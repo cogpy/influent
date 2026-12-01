@@ -158,3 +158,23 @@ The evidence for this matter runs to roughly 10 TB across hundreds of repositori
 - A search that finds nothing supports no inference that a document is missing, destroyed or withheld.
 - Every existing "NOT HELD" or "not held" in this repository means only "not found in the sources that document names". Re-search before relying on one.
 - **The error that prompted the rule:** on 13 Nov 2026 the Sage screen print of 25 Aug 2025 was recorded as "not held" and "do not cite". It was in cogpy/ad-res-j7 `ANNEXURES/JF07/` throughout.
+
+---
+
+## ⛔ Withdrawn claims guard (2026-11-29)
+
+Influent shows the case's transaction flows, so its notes and pull requests can restate case findings. Claims withdrawn or corrected in cogpy/ad-res-j7 are now checked in this repository too.
+
+- **Register**: `docs/strategic/WITHDRAWN_CLAIMS_REGISTER.json`, a mirror of ad-res-j7's (32 claims, updated 2026-11-28). ad-res-j7 is canonical: add a claim there first, then copy it here. This copy differs only in `mirror_of` and in one `allow_paths` entry (`scripts/add_withdrawn_banners.py`).
+- **Guard**: `.github/workflows/withdrawn-claims-guard.yml` runs `python3 scripts/check_withdrawn_claims.py --diff origin/master` on every pull request to `master`. It fails if an added line repeats a registered claim.
+- **What passes**: a line that cites the claim as withdrawn or corrected (for example "withdrawn", "corrected", `~~struck~~`, ⛔).
+- **Linting**: the two scripts are byte-identical copies of ad-res-j7's, and the register is its mirror. None of the three is reformatted here, so `.github/workflows/super-linter.yml` leaves those three paths out (`FILTER_REGEX_EXCLUDE`).
+- **Existing copies**: `python3 scripts/check_withdrawn_claims.py --report` found none on 29 Nov 2026. It was run without ripgrep, so that every tracked file was read, hidden folders included. If one appears, `python3 scripts/add_withdrawn_banners.py --apply` banners the file that carries it.
+
+The corrections most likely to matter when drawing money flows (each is in the register with its source):
+
+- The R10,624,131.18 of 3 and 11 Sep 2025 went into the companies' own savings accounts. ⛔ Corrected 2026-10-28: it is not an extraction.
+- The R5,000,000.00 into Peter Faucitt's account 55270018789 on 27 Mar 2025 was his own money returning from his Money Maximiser 63077691682. ⛔ Corrected 2026-10-06: it is not a transfer from a hidden source.
+- SLG paid Prime in FY2025: 8 payments, R4,140,629.69, from ABSA 4112315016. ⛔ Corrected 2026-11-25: "nothing paid" holds for the FNB accounts only.
+- On 11 Sep 2025 RST received R89,836.54 from Elliott Attorneys. ⛔ Corrected 2026-11-19: it did not pay them that amount.
+- The entity is Strategic Logistics CC (SLG), the manufacturing principal. ⛔ Corrected 2026-10-21: it is not "Strategic Logistics Group" and not a warehouse.
