@@ -323,6 +323,9 @@ def candidate_files(reg, claims):
     ripgrep runs the loosened patterns multiline and reports every line a possible
     match touches, so the checks below only read those lines and their paragraphs.
     Without ripgrep (or if it fails) every tracked file is checked in full (None).
+    Both routes cover the same files: ripgrep is told to search hidden and
+    git-ignored paths too, because a tracked file can sit in either (.claude/,
+    .github/, a folder ignored after it was added). Untracked hits are dropped.
     """
     tracked = tracked_files()
     import shutil
@@ -336,7 +339,8 @@ def candidate_files(reg, claims):
         with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as f:
             f.write("|".join("(?:%s)" % prefilter_pattern(c) for c in patterns))
         r = subprocess.run(["rg", "-n", "-i", "-P", "-U", "--null", "--no-heading", "--no-messages",
-                            "-f", f.name, *globs, "."], cwd=str(ROOT), capture_output=True, text=True)
+                            "--hidden", "--no-ignore", "-f", f.name, *globs, "-g", "!.git/", "."],
+                           cwd=str(ROOT), capture_output=True, text=True)
         Path(f.name).unlink()
         return r
 
