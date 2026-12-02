@@ -1,7 +1,7 @@
 {
   "description": "Claims that were withdrawn or refuted after verification. scripts/check_withdrawn_claims.py fails any pull request that adds a line repeating one of them. A line is allowed when it cites the claim as withdrawn or corrected (see allow_line_markers), or sits on a verbatim or archive path (see allow_paths). Each claim carries must_match and must_not_match. The script refuses to run when a pattern misses a must_match form or matches a must_not_match correction. Add a claim here the day it is withdrawn, with both lists.",
-  "updated": "2026-11-28",
-  "mirror_of": "cogpy/ad-res-j7 docs/strategic/WITHDRAWN_CLAIMS_REGISTER.json (2026-11-28). ad-res-j7 is canonical: add claims there first, then copy.",
+  "updated": "2026-12-02",
+  "mirror_of": "cogpy/ad-res-j7 docs/strategic/WITHDRAWN_CLAIMS_REGISTER.json (2026-12-02). ad-res-j7 is canonical: add claims there first, then copy.",
   "allow_line_markers": "(?i)withdrawn|refuted|\\bfalse\\b|corrected|correction|superseded|do not plead|don.t plead|do not cite|do not repeat|not established|\\bnot a director|struck|~~|⛔|if .{0,20}does(n.t| not) use|not (?:shown to be )?an extraction",
   "exemption_must_not_match": [
     "The R10.6M extraction was restated by counsel."
@@ -13,6 +13,7 @@
     "archive/",
     "backups/",
     "transcri",
+    "TRANSCRI",
     "annexures/",
     "ANNEXURES/",
     "caselines/",
@@ -467,10 +468,10 @@
         "R10.6M was not stolen; it stayed in the companies' own savings.",
         "The R10,624,131.18 was never extracted from the companies; it went to their savings accounts."
       ],
-      "correction": "The four transfers of 3 and 11 Sep 2025 (R10,624,131.18) moved money from each company's FNB current account to savings: RST R3,090,000.00 to RST savings 62134839127, SLG R640,000.00 to SLG savings 62593375829, VVA R1,730,000.00 to VVA savings 62812835744 (FNB print of 11 Sep 2025), and RWD R5,164,131.18 out of RWD current 62323196362 'to savings' on 3 Sep (arrival not held). None is shown to have left its company. State them as transfers to savings, not as an extraction, seizure or theft.",
+      "correction": "The four transfers of 3 and 11 Sep 2025 (R10,624,131.18) moved money from each company's FNB current account into its own savings account: RST R3,090,000.00 to RST savings 62134839127, SLG R640,000.00 to SLG savings 62593375829 and VVA R1,730,000.00 to VVA savings 62812835744 on 11 Sep (FNB prints of 11 Sep 2025), and RWD R5,164,131.18 on 3 Sep from RWD current 62323196362 to RWD's FNB Money on Call 62836164880 (statement 24: 'FNB App Transfer From Transfer Savings', balance 6,338,215.18 Cr; Annexure JH26b to the First Respondent's answering affidavit, CaseLines 049-900). None is shown to have left its company. State them as transfers to savings, not as an extraction, seizure or theft.",
       "withdrawn": "2026-10-28",
-      "source": "M-REF/04_FINANCIAL_SABOTAGE_TIMELINE.md Phase 7; docs/strategic/FACT_REGISTER_CONTRADICTIONS_RESOLVED_2026_10_27.md §7; evidence/2025-11-14-batch-3/CCE20250911_0001-0003",
-      "banner": "The R10.6M (R10,624,131.18) of 3-11 Sep 2025 was moved into the companies' savings accounts; it is not an extraction (RWD's R5.16M arrival not held)."
+      "source": "M-REF/04_FINANCIAL_SABOTAGE_TIMELINE.md Phase 7; docs/strategic/FACT_REGISTER_CONTRADICTIONS_RESOLVED_2026_10_27.md §7; evidence/2025-11-14-batch-3/CCE20250911_0001-0003; Annexure JH26b, FNB statements for Regima Worldwide (CaseLines 049-898 to 049-918), fincosys/caselex-sync 2025-137857/F-annexure-jh26b-fnb-bank-statements-for-regima-worl.pdf page 3 (049-900; RWD arrival added 2026-12-01)",
+      "banner": "The R10.6M (R10,624,131.18) of 3-11 Sep 2025 was moved into each company's own savings account, RWD's R5,164,131.18 included (CaseLines 049-900); it is not an extraction."
     },
     {
       "id": "rst-paid-elliott-90k",
@@ -483,16 +484,43 @@
         "title: \"EVT-073: RST Pays ~ZAR 90k to Elliot Attorneys\""
       ],
       "must_not_match": [
-        "RST received R89,836.54 from Elliott Attorneys on 11 Sep 2025.",
+        "RST received R89,836.54 on 11 Sep 2025, narrated 'Internet Trf From Elliot Attorneys'.",
         "| 11 Sep 2025 | INTERNET TRF FROM ELLIOT ATTORNEYS | ELLIOT ATTORNEYS | 0.00 | 89,836.54 | 3,099,140.90 |",
         "RST paid Elliott Attorneys R25,833.95 on 10 Sep 2025 from ABSA 4112241409.",
         "16 payments to Elliott Attorneys, R478,957.93, 25 Aug 2025 - 15 Apr 2026.",
+        "17 payments to Elliott Attorneys, R519,550.07, 25 Aug 2025 - 15 Apr 2026.",
         "VVA paid R300,000 to S Munga (ENS Attorneys) on 26 August 2025."
       ],
-      "correction": "On 11 Sep 2025 RST's FNB account 55270035642 received R89,836.54 FROM Elliott Attorneys (FNB print CCE20250911_0007; the balance rises 3,009,304.36 -> 3,099,140.90). It was not a payment to them. RST did pay Elliott Attorneys from ABSA 4112241409: 16 payments, R478,957.93, 25 Aug 2025 - 15 Apr 2026. Why Elliott paid RST is not shown.",
+      "correction": "On 11 Sep 2025 RST's FNB account 55270035642 received R89,836.54, narrated 'Internet Trf From Elliot Attorneys' (statement 282; FNB print CCE20250911_0007; the balance rises 3,009,304.36 -> 3,099,140.90). It was not a payment to Elliott. The same day Peter Faucitt's FNB account 55270018789 paid out R89,836.54 narrated 'Internet Trf To Elliot Attorneys' (statement 283). The text after 'Internet Trf From' is the reference the payer typed: RST's next three receipts of this kind read 'Pete Elliott Attorne' (R52,037.73, 25 Sep), 'Peter Repay Elliott' (R116,262.73, 30 Sep, RST savings 62134839127) and 'P Faucitt - Repay El' (R42,572.47, 28 Nov 2025), each matched the same day and to the cent by a debit on Peter Faucitt's account. The four total R300,709.47. RST did pay Elliott Attorneys from ABSA 4112241409: 17 payments, R519,550.07, 25 Aug 2025 - 15 Apr 2026 (corrected 2026-12-02 from 16 payments, R478,957.93: the list of June 2026 lacks the R40,592.14 of 8 Sep 2025, which statement 19 prints). The first eleven, R300,709.47 to 26 Nov 2025, equal the four repayments to the cent.",
       "withdrawn": "2026-11-19",
-      "source": "evidence/2025-11-14-batch-3/CCE20250911_0007.jpg (+ .md sidecar); financial/statements/2025-09/extracted_data.md; evidence/financial/RST_ABSA_4112241409_ELLIOTT_ATTORNEYS_PAYMENTS_2025-08_2026-04.txt; cogpy/ad-res-j7-cron docs/reports/timeline/REPOSITORY_TIMELINE_DRAFT.md (EVT-073, commit d6c41382); docs/events/EVT-073.md",
-      "banner": "On 11 Sep 2025 RST received R89,836.54 from Elliott Attorneys; it did not pay them about R90,000 (EVT-073, corrected 2026-11-19)."
+      "source": "evidence/2025-11-14-batch-3/CCE20250911_0007.jpg (+ .md sidecar); financial/statements/2025-09/extracted_data.md; evidence/financial/RST_ABSA_4112241409_ELLIOTT_ATTORNEYS_PAYMENTS_2025-08_2026-04.txt; cogpy/ad-res-j7-cron docs/reports/timeline/REPOSITORY_TIMELINE_DRAFT.md (EVT-073, commit d6c41382); docs/events/EVT-073.md; cogpy/fincosys data/accounts PF_PER_55270018789 statements 283 and 285, RST_CUR_55270035642 statements 282 and 285, RST_SAV_62134839127 statement 223 (payer matched 2026-12-01), RST_CUR_4112241409 statements 19 to 26 (17 payments counted on the text layers, 2026-12-02); docs/strategic/CRIMINAL_FACT_REGISTER_2026_10_26.md rows 860 and 913",
+      "banner": "On 11 Sep 2025 RST received R89,836.54; it did not pay Elliott about R90,000. The same-day debit on Peter Faucitt's account shows the money came from him, the first of four repayments to RST referenced to Elliott, R300,709.47 (EVT-073, corrected 2026-11-19 and 2026-12-01)."
+    },
+    {
+      "id": "elliott-paid-rst-89836",
+      "pattern": "(?i)89[ ,]?836(?:\\.54)?(?:\\*\\*)?[^.\\n|]{0,40}?(?<!trf )(?<!transfer )\\bfrom(?:\\*\\*)?\\s+Elliott?\\b|\\bElliott?(?:\\s+Attorneys)?\\s*(?:→|->)\\s*RST\\b|\\bElliott?(?:\\s+Attorneys)?\\s+(?:paid|refunded|transferred)\\s+(?:R\\s?89[ ,]?836(?:\\.54)?\\s+to\\s+)?(?:RST|RegimA Skin|Regima Skin)\\b|\\bwhy\\s+(?:Elliott?(?:\\s+Attorneys)?|the applicant's attorneys)\\s+paid\\s+RST\\b",
+      "must_match": [
+        "On 11 Sep 2025 RST received R89,836.54 from Elliott Attorneys.",
+        "on 11 Sep 2025 RST's FNB 55270035642 **received** R89,836.54 **from** Elliott Attorneys; RST paid Elliott from ABSA",
+        "| EVT-073 | Legacy record: R89,836.54 received by RST from Elliott Attorneys |",
+        "The R89,836.54 on Sep 11 is FROM Elliott TO RST FNB - a trust account refund.",
+        "| Elliott → RST FNB (trust refund) | 55270035642 | R89,836.54 | 1 | Sep 11, 2025 |",
+        "Why Elliott paid RST is not shown.",
+        "Why the applicant's attorneys paid RST R89,836.54 is not shown.",
+        "Elliott Attorneys paid RST R89,836.54 on 11 Sep 2025."
+      ],
+      "must_not_match": [
+        "On 11 Sep 2025 RST received R89,836.54, narrated 'Internet Trf From Elliot Attorneys'; Peter Faucitt's account paid it out the same day.",
+        "| 11 Sep 2025 | INTERNET TRF FROM ELLIOT ATTORNEYS | ELLIOT ATTORNEYS | 0.00 | 89,836.54 | 3,099,140.90 |",
+        "2025-09-11 IN R89,836.54 \"Internet Trf From Elliot Attorneys\"",
+        "11 Sep 2025 INTERNET TRF FROM ELLIOT. , ELLIOT 0.00 89,836.54 3,099,140.90",
+        "RST paid Elliott Attorneys R25,833.95 on 10 Sep 2025 from ABSA 4112241409.",
+        "A letter from Elliott Attorneys dated 3 October 2025 asked for the statements."
+      ],
+      "correction": "RST's receipt of R89,836.54 on 11 Sep 2025 (FNB 55270035642, statement 282) is narrated 'Internet Trf From Elliot Attorneys'; the text after 'Internet Trf From' is the reference the payer typed. The same day Peter Faucitt's FNB account 55270018789 paid out R89,836.54 narrated 'Internet Trf To Elliot Attorneys' (statement 283). The records read for this correction show the money coming from his account, not from Elliott Attorneys. It is the first of four transfers from his account into RST referenced to Elliott: R89,836.54 (11 Sep), R52,037.73 (25 Sep, 'Pete Elliott Attorne'), R116,262.73 (30 Sep, 'Peter Repay Elliott') and R42,572.47 (28 Nov 2025, 'P Faucitt - Repay El'), R300,709.47 in all.",
+      "withdrawn": "2026-12-01",
+      "source": "cogpy/fincosys data/accounts PF_PER_55270018789 statements 283 and 285, RST_CUR_55270035642 statements 282 and 285, RST_SAV_62134839127 statement 223; docs/strategic/CRIMINAL_FACT_REGISTER_2026_10_26.md rows 860 and 913; fincosys/fincosys-core reports/parties/PAYMENTS_TO_MEMBERS_2026-11-06.md; docs/strategic/OPEN_ITEMS_RESOLVED_2026_12_01.md; not yet caught: 'the reason for the R89,836.54 paid by Elliott Attorneys to RST', the wording of cogpy/r98kethawk hawks-filing/02_Sworn_Statement.md (records to obtain, para 393) and of the files generated from it here; widen the pattern once r98kethawk is corrected",
+      "banner": "RST's R89,836.54 of 11 Sep 2025 came from Peter Faucitt's account (same-day debit, reference 'Elliot Attorneys'), not from Elliott Attorneys; it is the first of four repayments to RST, R300,709.47."
     },
     {
       "id": "prime-2023-2026-11112748",

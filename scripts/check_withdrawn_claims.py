@@ -14,6 +14,7 @@ Key features:
   stays one statement per line. A diagram is not joined with the prose outside it.
   In a box row (text between two vertical borders) the borders are dropped, and
   a row joins the one above only when it continues it (starts in lower case)
+- A line that opens with an ISO date (a ledger or listing row) is not joined with the line above
 - A wrapped claim whose joined lines carry an allow marker (a correction split
   across a line break) is allowed, like the same correction on one line
 - --root DIR / --register FILE: scan another repository against this (or another) register
@@ -160,7 +161,9 @@ def violations(path, lines, claims, allow):
         yield from wrapped_violations(path, {no for no, _ in lines}, claims, allow, struck)
 
 
-BLOCK_START = re.compile(r"\s*([-*+]|\d+[.)]|#+)\s")  # a list item or heading starts a new unit
+# A list item or heading starts a new unit, and so does a line that opens with an ISO date: the rows of a
+# ledger or listing ("2025-09-11 OUT R89,836.54 ...") are separate records, not one wrapped sentence.
+BLOCK_START = re.compile(r"\s*(?:([-*+]|\d+[.)]|#+)\s|\d{4}-\d{2}-\d{2}\b)")
 BOX_DRAWING = re.compile(r"[\u2500-\u257f▼▲►◄]")
 BOX_ROW = re.compile(r"^\s*[│┃║]\s*(.*?)\s*[│┃║]\s*$")  # a row inside a drawn box: │ text │
 FENCE = re.compile(r"^(`{3,}|~{3,})(.*)$")

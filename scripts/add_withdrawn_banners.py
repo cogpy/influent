@@ -7,11 +7,16 @@ Key features:
 - Markdown, text, Scheme and YAML files get a banner naming each claim found and its correction
   (the register's "banner" text); an existing banner is extended, never duplicated
 - JSON and other formats that cannot carry a banner are listed, not edited
+- --refresh ID [ID ...] (or --refresh all): rewrite an existing banner's line for a claim whose
+  banner text the register has since changed; only that line changes. Paths on allow_paths are left alone
 - Dry run by default; --apply writes
 """
 import argparse
 import collections
 import datetime
+import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -67,15 +72,79 @@ def update(path, ids, claims, today, write):
     return new
 
 
+BULLET = re.compile(r"^(?P<p>> |# |;; )- corrected \(`(?P<id>[\w.-]+)`\): ")
+
+
+def bannered_files(reg):
+    """Tracked files that can carry a banner and hold a banner marker, outside allow_paths."""
+    suffixes = tuple(PREFIX)
+    paths = [p for p in C.tracked_files() if p.lower().endswith(suffixes) and C.path_checked(p, reg)]
+    if shutil.which("rg"):
+        r = subprocess.run(["rg", "-l", "-F", "--no-messages", "--hidden", "--no-ignore", "withdrawn-claims-banner",
+                            "-g", "!.git/", "."], cwd=str(C.ROOT), capture_output=True, text=True)
+        hit = {x[2:] if x.startswith("./") else x for x in r.stdout.splitlines()}
+        return [p for p in paths if p in hit]
+    out = []
+    for p in paths:
+        try:
+            if "withdrawn-claims-banner" in (C.ROOT / p).read_text(encoding="utf-8", errors="replace"):
+                out.append(p)
+        except OSError:
+            continue
+    return out
+
+
+def refresh(path, claims, ids, write):
+    """Rewrite banner lines whose text differs from the register's banner for a claim in `ids`."""
+    by = {c["id"]: c for c in claims}
+    p, marker = style(path)
+    with open(path, encoding="utf-8", newline="") as f:
+        text = f.read()
+    nl = "\r\n" if "\r\n" in text else "\n"
+    lines = text.split(nl)
+    if marker not in lines:
+        return []
+    k = lines.index(marker)
+    changed = []
+    i = k + 1
+    while i < len(lines) and lines[i].startswith(p):
+        m = BULLET.match(lines[i])
+        if m and m.group("p") == p and m.group("id") in by and (ids is None or m.group("id") in ids):
+            cid = m.group("id")
+            want = f"{p}- corrected (`{cid}`): {by[cid]['banner']}"
+            if lines[i] != want:
+                changed.append(cid)
+                lines[i] = want
+        i += 1
+    if changed and write:
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            f.write(nl.join(lines))
+    return changed
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", help="repository to banner (default: this one)")
     ap.add_argument("--apply", action="store_true", help="write the banners (default: dry run)")
+    ap.add_argument("--refresh", nargs="+", metavar="ID",
+                    help="rewrite existing banner lines for these claim ids (or 'all') to the register's current text")
     a = ap.parse_args()
     if a.root:
         C.ROOT = Path(a.root).resolve()
     reg, claims, allow = C.load_register()
     today = datetime.date.today().isoformat()
+    refreshed = 0
+    if a.refresh:
+        ids = None if a.refresh == ["all"] else set(a.refresh)
+        unknown = sorted((ids or set()) - {c["id"] for c in claims})
+        if unknown:
+            print(f"❌ Not in the register: {', '.join(unknown)}")
+            return 1
+        for p in bannered_files(reg):
+            done = refresh(C.ROOT / p, claims, ids, a.apply)
+            if done:
+                refreshed += 1
+                print(f"{'refreshed' if a.apply else 'would refresh'} {p}: {', '.join(done)}")
     hits = collections.defaultdict(list)
     for path in C.candidate_files(reg, claims):
         if not C.path_checked(path, reg):
@@ -98,6 +167,8 @@ def main():
         print(f"⚠️  cannot banner {p}: {', '.join(ids)}")
     print(f"📊 {len(hits)} files carry withdrawn claims; {edited} {'bannered' if a.apply else 'need a banner'}; "
           f"{len(skipped)} not bannerable")
+    if a.refresh:
+        print(f"📊 {refreshed} banners {'refreshed' if a.apply else 'need a refresh'}")
     return 0
 
 
