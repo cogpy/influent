@@ -557,6 +557,33 @@
       "withdrawn": "2026-11-25",
       "source": "docs/strategic/SLG_ABSA_PRIME_PAYMENTS_2026_11_25.md",
       "banner": "SLG did pay Prime in FY2025: R4,140,629.69 from ABSA, with R6,044,986.26 of Prime invoices booked. \"Nothing paid\" is true of FNB only."
+    },
+    {
+      "id": "elliott-total-929189",
+      "pattern": "R\\s?929[, ]18[89](?:\\.94)?(?!\\d)|R\\s?760[, ]888(?:\\.48)?(?!\\d)|R\\s?1[, ]036[, ]888(?:\\.48)?(?!\\d)|R\\s?778[, ]751(?:\\.48)?(?!\\d)|\\bVilla Via\\s*(?:→|->)\\s*Elliott?\\b|\\bVilla Via through RST ABSA\\b|\\bVilla Via \\(in Elliott sequence\\)",
+      "must_match": [
+        "**Key Finding:** Elliott Attorneys payments total **R929,189** (R760,888 ABSA + R168,300 FNB) — nearly double the previously estimated R478,958.",
+        "| **GRAND TOTAL** | **R929,188.94** | **20** |",
+        "| RST ABSA → Elliott | 4112241409 | R760,888.48 | 17 | Aug 2025 – Apr 2026 |",
+        "| **Total paid OUT to Elliott** | **R1,036,888.48** |",
+        "| **NET COST TO RST** | **R778,751.48** |",
+        "| Villa Via → Elliott (via RST ABSA) | 4112241409 | R276,000.00 | 1 | Aug 2025 |",
+        "| Villa Via through RST ABSA | R276,000.00 | 1 |",
+        "| 2025-08-29 | R276,000.00 | Settlement Absa Bank Villa Via (in Elliott sequence) |",
+        "- Combined with R929,189 in RST payments to Elliott, this proves the conflict of interest"
+      ],
+      "must_not_match": [
+        "RST paid Villa Via R276,000.00 on 29 Aug 2025 from ABSA 4112241409, narrated 'Villa Via Rent'.",
+        "19 payments to Elliott Attorneys, R705,348.68, 25 Aug 2025 - 3 Jun 2026.",
+        "Seven transfers from his account into RST, R638,708.48, to 3 Jun 2026.",
+        "2018-02-12,POS Purchase Chq Card PnP Kensington 491050*6068 09 Feb,-131.96,1929937.48,1929189.52,747.96,DEBIT",
+        "\"md5\": \"114f2552dd37d970278d929189\"",
+        "Villa Via paid Elliott Attorneys R5,930.55 on 15 Apr 2026 from ABSA 4112303451."
+      ],
+      "correction": "The 'grand total' of R929,188.94 paid to Elliott Attorneys (analysis of 6 Jul 2026) adds four things, and three of them are not payments by RST to Elliott: R478,957.93 (sixteen of RST's payments from ABSA 4112241409, one short of the seventeen to 15 Apr 2026); R5,930.55 (paid by Villa Via from ABSA 4112303451 on 15 Apr 2026, not by RST); R276,000.00 (RST's monthly rent to Villa Via, narrated 'Villa Via Rent', 29 Aug 2025; the same sum is paid at each month end); and R168,300.46 (two of Peter Faucitt's own repayments into RST: R52,037.73 on 25 Sep and R116,262.73 on 30 Sep 2025). R760,888.48, R1,036,888.48 and R778,751.48 are built from the same parts. The statements show RST paying Elliott 19 times, R705,348.68, 25 Aug 2025 - 3 Jun 2026 (17, R519,550.07, to 15 Apr 2026); Villa Via paying Elliott R5,930.55 once; and Peter Faucitt's account repaying RST R638,708.48 in seven transfers. R66,640.20 of RST's payments has no matching transfer in the statements read.",
+      "withdrawn": "2026-12-04",
+      "source": "fincosys/fincosys-core data/accounts RST_CUR_4112241409 statements 18 to 28 (the R276,000.00 rows narrated 'Villa Via Rent'), VVA_CUR_4112303451 statements 18 to 26, PF_PER_55270018789 statement 283, RST_CUR_55270035642 statement 282, RST_SAV_62134839127 statement 223; docs/strategic/OPEN_ITEMS_RESOLVED_2026_12_04.md §1; docs/strategic/OPEN_ITEMS_RECHECK_2026_12_04.md §9. The copies are MAZAUDIT_QBO_FINCOSYS_UNIFIED_v42.md, NEON_GMAIL_EMAIL_EVIDENCE_v42.md and ENTITY_BANK_VERIFICATION_v43.md here and in cogpy/revstream1 simulation/",
+      "banner": "The Elliott totals R929,189, R760,888.48, R1,036,888.48 and R778,751.48 are wrong: they add RST's rent to Villa Via (R276,000.00) and two of Peter Faucitt's own repayments into RST (R168,300.46) to the payments. RST paid Elliott R705,348.68 in 19 payments to 3 Jun 2026, and his account repaid R638,708.48."
     }
   ]
 }
