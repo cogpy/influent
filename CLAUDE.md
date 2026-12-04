@@ -176,5 +176,7 @@ The corrections most likely to matter when drawing money flows (each is in the r
 - The R10,624,131.18 of 3 and 11 Sep 2025 went into the companies' own savings accounts. ⛔ Corrected 2026-10-28: it is not an extraction.
 - The R5,000,000.00 into Peter Faucitt's account 55270018789 on 27 Mar 2025 was his own money returning from his Money Maximiser 63077691682. ⛔ Corrected 2026-10-06: it is not a transfer from a hidden source.
 - SLG paid Prime in FY2025: 8 payments, R4,140,629.69, from ABSA 4112315016. ⛔ Corrected 2026-11-25: "nothing paid" holds for the FNB accounts only.
-- On 11 Sep 2025 RST received R89,836.54 from Peter Faucitt's account, with the reference "Elliot Attorneys". ⛔ Corrected 2026-11-19: RST did not pay Elliott that amount. ⛔ Corrected 2026-12-01: Elliott did not pay RST either. RST's own payments to Elliott are 19, R705,348.68, to 3 Jun 2026, from ABSA 4112241409 (⛔ corrected 2026-12-02 from 16, R478,957.93, to 15 Apr 2026; statement 28 adds two more, 2026-12-04). His account repaid R638,708.48 of them in seven transfers.
+- On 11 Sep 2025 RST received R89,836.54 from Peter Faucitt's account, with the reference "Elliot Attorneys". ⛔ Corrected 2026-11-19: RST did not pay Elliott that amount. ⛔ Corrected 2026-12-01: Elliott did not pay RST either.
+  - RST's own payments to Elliott are 19, R705,348.68, to 3 Jun 2026, from ABSA 4112241409 (⛔ corrected 2026-12-02 from 16, R478,957.93, to 15 Apr 2026; statement 28 adds two more, 2026-12-04).
+  - His account repaid R638,708.48 of them in seven transfers.
 - The entity is Strategic Logistics CC (SLG), the manufacturing principal. ⛔ Corrected 2026-10-21: it is not "Strategic Logistics Group" and not a warehouse.
