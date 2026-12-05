@@ -1,13 +1,21 @@
 {
   "description": "Claims that were withdrawn or refuted after verification. scripts/check_withdrawn_claims.py fails any pull request that adds a line repeating one of them. A line is allowed when it cites the claim as withdrawn or corrected (see allow_line_markers), or sits on a verbatim or archive path (see allow_paths). Each claim carries must_match and must_not_match. The script refuses to run when a pattern misses a must_match form or matches a must_not_match correction. Add a claim here the day it is withdrawn, with both lists.",
-  "updated": "2026-12-04",
-  "mirror_of": "cogpy/ad-res-j7 docs/strategic/WITHDRAWN_CLAIMS_REGISTER.json (2026-12-04). ad-res-j7 is canonical: add claims there first, then copy.",
-  "allow_line_markers": "(?i)withdrawn|refuted|\\bfalse\\b|corrected|correction|superseded|do not plead|don.t plead|do not cite|do not repeat|not established|\\bnot a director|struck|~~|⛔|if .{0,20}does(n.t| not) use|not (?:shown to be )?an extraction",
+  "updated": "2026-12-05",
+  "mirror_of": "cogpy/ad-res-j7 docs/strategic/WITHDRAWN_CLAIMS_REGISTER.json (2026-12-05). ad-res-j7 is canonical: add claims there first, then copy.",
+  "allow_line_markers": "(?i)withdrawn|refuted|\\bfalse\\b|corrected|correction|superseded|do not plead|don.t plead|do not cite|do not repeat|not established|\\bnot a director|struck|~~|⛔|if .{0,20}does(n.t| not) use|not (?:shown to be )?an extraction|not a close\\b|no closing\\b|last[ _]running[ _]balance|blanket wording|bounding the [^.\\n]{0,80}wording",
   "exemption_must_not_match": [
-    "The R10.6M extraction was restated by counsel."
+    "The R10.6M extraction was restated by counsel.",
+    "FY2024 was closed at least twice (CR R440,961.47 vs DR R6,159,023.12).",
+    "Every customs record held names SLG as consignor."
   ],
   "exemption_must_match": [
-    "The R10,624,131.18 of 3 and 11 Sep 2025 is restated as transfers to savings, not an extraction."
+    "The R10,624,131.18 of 3 and 11 Sep 2025 is restated as transfers to savings, not an extraction.",
+    "That is February's trial balance on 2100/000 (DR 495,911.5753) less the export's last running balance (DR 6,159,023.1181, row 1,739).",
+    "The export stops at 870 rows (DR 6,159,023.12, no closing).",
+    "  \"february_last_running_balance\": 6159023.1181,",
+    "DR R6,159,023.12 is not a close of FY2024.",
+    "Both SAD 500s name RST as exporter, bounding the \"every customs record names SLG consignor\" wording to its 2017-2020 source.",
+    "That bounds the blanket wording \"every customs record held names SLG consignor\": it was derived from 2017-2020 records."
   ],
   "allow_paths": [
     "archive/",
@@ -219,7 +227,7 @@
       "must_not_match": [
         "The 18 Feb 2024 SLG trial balance is not a working copy and not a corrupted working copy."
       ],
-      "correction": "The 18 Feb 2024 SLG trial balance ('TB SL 2023 to 2024.xlsx') is a print of the live books, not a corrupted working copy or fabrication variant. Both complete FY2024 general-ledger prints carry journal 789 (22 Nov 2023, net CR R236,095,233.54 of mis-scaled raw-material values to 2100/000) and a 2100/000 running balance of -R246,372,003.80 on 18 Feb 2024, exactly the file's figure. The journal was reversed at year end, and FY2024 was closed at least twice (CR R440,961.47 vs DR R6,159,023.12). The file is the attachment to Bantjies' query of 18 Feb 2024, 13:48:01 SAST ('Kyk asb gou wat is hierdie HUGE stock adjustment van R246k op SL se TB?'): caselex's retrieval manifest of 19 Aug 2026 gives that attachment's content hash, and it is the file's SHA-256 (26b4f90f718a51e36ca9f54aa02e30ad99ae44cee88102b2438432141252fab3). The file was last saved 93 seconds before the query, under the name 'Danie Bantjes'. Every filled cell of the copy last saved on 12 Feb 2024 under the name 'Rynette Farrar' (same creation time; SHA-256 002bd0fb1183340838ecabd60454541aef5d9f54dbc4da64efb004c350841a8f) is unchanged in it. It adds a column of net figures and one subtraction, the Nett Profit line less the 2100/000 line (619,348.15). 2100/000 Inventory Adjustment, CR 246,372,003.80, is the workbook's only adjustment line, and none of its figures is in the 246 thousands. Why the query says 'R246k' is not established: the query, the reply to it of 19 Feb 2024 and his answer do not say what he took the figure to be, and R246,372,003.80 divided by 1,000 is not a rand amount. Set out in fincosys/erpnext-sync docs/bom_conversion_2021_2025/ATTACHMENTS_AND_THE_OTHER_MESSAGE_TREES.md.",
+      "correction": "The 18 Feb 2024 SLG trial balance ('TB SL 2023 to 2024.xlsx') is a print of the live books, not a corrupted working copy or fabrication variant. Both complete FY2024 general-ledger prints carry journal 789 (22 Nov 2023, net CR R236,095,233.54 of mis-scaled raw-material values to 2100/000) and a 2100/000 running balance of -R246,372,003.80 on 18 Feb 2024, exactly the file's figure. The journal was reversed at year end, and FY2024 was closed twice: 2100/000 at CR R440,961.47 on the trial balance of 27 Nov 2024 and DR R495,911.58 on that of 19 Feb 2025 (corrected 2026-12-05: the DR R6,159,023.12 once given as the second close is the last running balance of a ledger export that stops part-way). The file is the attachment to Bantjies' query of 18 Feb 2024, 13:48:01 SAST ('Kyk asb gou wat is hierdie HUGE stock adjustment van R246k op SL se TB?'): caselex's retrieval manifest of 19 Aug 2026 gives that attachment's content hash, and it is the file's SHA-256 (26b4f90f718a51e36ca9f54aa02e30ad99ae44cee88102b2438432141252fab3). The file was last saved 93 seconds before the query, under the name 'Danie Bantjes'. Every filled cell of the copy last saved on 12 Feb 2024 under the name 'Rynette Farrar' (same creation time; SHA-256 002bd0fb1183340838ecabd60454541aef5d9f54dbc4da64efb004c350841a8f) is unchanged in it. It adds a column of net figures and one subtraction, the Nett Profit line less the 2100/000 line (619,348.15). 2100/000 Inventory Adjustment, CR 246,372,003.80, is the workbook's only adjustment line, and none of its figures is in the 246 thousands. Why the query says 'R246k' is not established: the query, the reply to it of 19 Feb 2024 and his answer do not say what he took the figure to be, and R246,372,003.80 divided by 1,000 is not a rand amount. Set out in fincosys/erpnext-sync docs/bom_conversion_2021_2025/ATTACHMENTS_AND_THE_OTHER_MESSAGE_TREES.md.",
       "withdrawn": "2026-10-10",
       "source": "docs/audit/PHANTOM_STOCK_ROOT_CAUSE_ADDENDUM4_2026_10_10.md",
       "banner": "The 18 Feb 2024 SLG TB is a print of the live books carrying mis-scaled journal 789 (22 Nov 2023), not a corrupted working copy; FY2024 was closed at least twice."
@@ -233,10 +241,10 @@
       "must_not_match": [
         "SLG posted manufacture bills from Mar 2022 to 25 Jan 2024 and none in FY2025."
       ],
-      "correction": "Manufacture journals were posted in SLG's books from Mar 2022 to 25 Jan 2024 (FY2024: 561 lines, 67 bills, BILL0529-BILL0595) and none in FY2025; the 2400/000 recovery account was never used, and RST posted none in FY2024-FY2025. Plead the years without conversion and the unused recovery account, not 'never posted in any year' or 'eight years'.",
+      "correction": "Manufacture journals are in SLG's ledgers from 15 Mar 2019 to 25 Jan 2024 wherever a ledger was read: FY2020 70 journals (BILL0274-BILL0343), FY2022 53 seen on the raws account (BILL0401-BILL0456), FY2023 68 (BILL0461-BILL0528), FY2024 67 (BILL0529-BILL0595). No FY2021 ledger was found in the places searched, and FY2025 has none. The conversion leg runs through 7500/000; the 2400/000 recovery account was not used (its sub-accounts 2400/020, /025 and /030 carry 16 lines in FY2023), and RST posted none in FY2024-FY2025. Plead the year without conversion, FY2025, and the unused recovery account, not 'never posted in any year', 'eight years' or 'none before March 2022' (revised 2026-12-05: the earlier text gave Mar 2022 as the first journal; the FY2020 ledger was found on 2 Dec 2026).",
       "withdrawn": "2026-10-10",
-      "source": "docs/audit/PHANTOM_STOCK_ROOT_CAUSE_ADDENDUM3_2026_10_08.md; docs/strategic/OLX_COMPLETE_SYNC_2026_10_10.md",
-      "banner": "SLG posted manufacture bills Mar 2022 – 25 Jan 2024 and none in FY2025; 2400/000 was never used. Do not say 'never posted in any year' or 'eight years'."
+      "source": "docs/audit/PHANTOM_STOCK_ROOT_CAUSE_ADDENDUM3_2026_10_08.md; docs/strategic/OLX_COMPLETE_SYNC_2026_10_10.md; docs/strategic/CROSS_REPO_FINDINGS_SYNC_2026_12_05.md §1.1 (fincosys/erpnext-sync docs/bom_conversion_2021_2025/README.md)",
+      "banner": "SLG posted manufacture journals from at least March 2019 to 25 Jan 2024 (through 7500/000) and none in FY2025; 2400/000 was not used. Do not say 'never posted in any year', 'eight years' or 'none before March 2022'."
     },
     {
       "id": "no-count-sheet-survives",
@@ -261,7 +269,7 @@
       "must_not_match": [
         "Prime Product Manufacturing is SLG's manufacturing source."
       ],
-      "correction": "RST (RegimA Skin Treatments CC) has never manufactured. Strategic Logistics CC (SLG) is the manufacturing principal: it orders from and pays the contract manufacturer Prime Product Manufacturing (the bank shows SLG R40.4m against RST R20.3m, RST's last PPM payment in 2018), buys R23.9m of the R27.0m of raw materials and packaging, claims the input VAT, is named consignor on every customs record, and DR H's own books name it supplier 2017-2020. RST buys finished stock from SLG. The label began as the heading 'RST (Manufacturing Hub)' over an October 2025 analysis of the group's own trial balances (rzonedevops/analysis 6195a97), whose tables put the manufacture-cost accounts under SLG.",
+      "correction": "RST (RegimA Skin Treatments CC) has never manufactured. Strategic Logistics CC (SLG) is the manufacturing principal: it orders from and pays the contract manufacturer Prime Product Manufacturing (the bank shows SLG R40.4m against RST R20.3m, RST's last PPM payment in 2018), buys R23.9m of the R27.0m of raw materials and packaging, claims the input VAT, is named consignor on the customs records of 2017-2020 (corrected 2026-12-05: two SAD 500s of March and April 2025, for small retail exports invoiced by RST, name RST as exporter), and DR H's own books name it supplier 2017-2020. RST buys finished stock from SLG. The label began as the heading 'RST (Manufacturing Hub)' over an October 2025 analysis of the group's own trial balances (rzonedevops/analysis 6195a97), whose tables put the manufacture-cost accounts under SLG.",
       "withdrawn": "2026-10-21",
       "source": "case owner, 2026-10-21; fincosys/fincosys-core reports/parties/SLG_RST_ATTRIBUTION.md (§2a lineage) and reports/parties/SLG_RST_ATTRIBUTION_TIMELINE.md",
       "banner": "RST is not the manufacturer and never manufactured; SLG (Strategic Logistics CC) is the manufacturing principal and RST buys stock from it. Bank, customs and DR H's own books decide this, not the group's accounts (fincosys-core `reports/parties/SLG_RST_ATTRIBUTION.md`)."
@@ -584,6 +592,107 @@
       "withdrawn": "2026-12-04",
       "source": "fincosys/fincosys-core data/accounts RST_CUR_4112241409 statements 18 to 28 (the R276,000.00 rows narrated 'Villa Via Rent'), VVA_CUR_4112303451 statements 18 to 26, PF_PER_55270018789 statement 283, RST_CUR_55270035642 statement 282, RST_SAV_62134839127 statement 223; docs/strategic/OPEN_ITEMS_RESOLVED_2026_12_04.md §1; docs/strategic/OPEN_ITEMS_RECHECK_2026_12_04.md §9. The copies are MAZAUDIT_QBO_FINCOSYS_UNIFIED_v42.md, NEON_GMAIL_EMAIL_EVIDENCE_v42.md and ENTITY_BANK_VERIFICATION_v43.md here and in cogpy/revstream1 simulation/",
       "banner": "The Elliott totals R929,189, R760,888.48, R1,036,888.48 and R778,751.48 are wrong: they add RST's rent to Villa Via (R276,000.00) and two of Peter Faucitt's own repayments into RST (R168,300.46) to the payments. RST paid Elliott R705,348.68 in 19 payments to 3 Jun 2026, and his account repaid R638,708.48."
+    },
+    {
+      "id": "bantjies-trustee-installed-aug-2025",
+      "pattern": "(?i)two days (?:after|before|earlier)[^.\\n]{0,80}(?<!not )(?<!never )(?:install(?:ed|ation)|appointed)\\b[^.\\n]{0,40}?(?<!main )\\btrustee\\b|(?:(?<!not )(?<!never )(?:install(?:ed|ation)|appointed)\\b[^.\\n]{0,40}?(?<!main )\\btrustee\\b|\\btrustee,? installed|\\bappointment as (?:a |an )?(?:FFT )?trustee)[^.\\n]{0,80}(?:two days (?:before|earlier|later)|eight days before)|(?<!not )(?<!never )(?:install(?:ed|ation)|appointed)\\b[^.\\n]{0,40}?(?<!main )\\btrustee\\b(?:(?!\\b(?:19|20)\\d\\d\\b)[^.\\n]){0,80}(?:11 Aug(?:ust)? 2025|\\bAug(?:ust)? 11,? 2025|2025-08-11)|(?:11 Aug(?:ust)? 2025|\\bAug(?:ust)? 11,? 2025|2025-08-11)[^.\\n]{0,160}(?<!not )(?<!never )(?:install(?:ed|ation)|appointed)\\b[^.\\n]{0,40}?(?<!main )\\btrustee\\b",
+      "must_match": [
+        "Deposed to a confirmatory affidavit on 13 August 2025 — two days after being installed as a trustee of the Faucitt Family Trust by the Applicant's bookkeeper",
+        "Bantjies deposed to a confirmatory affidavit two days after being installed as an FFT trustee, disclosing neither that fact",
+        "31.1 Mr Daniel Jacobus Bantjies was appointed as a trustee of the Faucitt Family Trust (\"FFT\") by Rynette Farrar on 11 August 2025",
+        "2.1.2 Two days earlier, on **11 August 2025**, Mr Bantjies had been installed as a trustee of the Faucitt Family Trust",
+        "| 11 | 11 Aug 2025 | Bantjies appointed trustee with 5 conflicts | Trust violation (TPCA s9) | Rynette, Bantjies |",
+        "disclosing to the Court neither his installation as an FFT trustee two days earlier nor the June 2025 irregularity report",
+        "| **Bantjies** | Appointed a trustee of the Faucitt Family Trust on 11 August 2025, eight days before the ex parte order was granted |",
+        "| Installed a conflicted trustee eight days before the order was granted | \"Main Trustee\" agreement of 11 August 2025 |",
+        "| 11 Aug 2025 | Agreement signed designating the Applicant as \"Main Trustee\"; instrument bears the date 1 Jul 2025 | Peter/Rynette | Trust capture — Bantjies installed as a trustee |",
+        "A trustee, installed two days earlier on the transmission of the Applicant's bookkeeper, cannot provide independent confirmation.",
+        "2.1.3 Bantjies was appointed as trustee, then two days later swore an affidavit presented to the Court as \"independent\" confirmation"
+      ],
+      "must_not_match": [
+        "Letters of Authority J246 of 18 October 2024 name Mr Bantjes as a trustee of the Faucitt Family Trust.",
+        "On 11 Aug 2025 the 'Main Trustee' agreement, dated 1 Jul 2025, was e-mailed to him.",
+        "On 28 Jun 2024 Ms Farrar wrote that the resolution installing him as an FFT trustee had just been signed.",
+        "Forms J417 and J401 for his appointment are dated 5 September 2024.",
+        "He was not installed as a trustee on 11 Aug 2025.",
+        "The Master appointed him a trustee on 18 Oct 2024; on 11 Aug 2025 the agreement was e-mailed to him.",
+        "- Bantjies installed as trustee July 2024\\n- \"Main Trustee\" agreement signed August 11, 2025",
+        "2.1.1 On 11 August 2025, the First Respondent was presented with and signed a document designating the Applicant as \"Main Trustee\" of the Faucitt Family Trust.",
+        "On 11 August 2025 Ms Farrar e-mailed Mr Bantjies the agreement that communicates his appointment as a trustee."
+      ],
+      "correction": "Mr Bantjes was not installed as a trustee on 11 Aug 2025. Letters of Authority J246, No 003651/2013, given by the Master at Johannesburg on 18 Oct 2024, name Peter Andrew Faucitt, Jacqueline Faucitt and Daniel Jacobus Bantjes as trustees of the Faucitt Family Trust (transcription: UPDATED_DRAFTS/analysis-main/evidence_md/image_13_letters_authority_2024.md; cogpy/r98kethawk annexure K13a, a copy with a blank signature line). Forms J417 and J401 for him are dated 5 Sep 2024, and a message of 28 Jun 2024 says the resolution had been signed. What happened on 11 Aug 2025 is that the 'Main Trustee' agreement, dated 1 Jul 2025, was e-mailed to him. When he deposed on 13 Aug 2025 he had been a trustee by the Master's authority for ten months. The instrument that nominated him is not on the record.",
+      "withdrawn": "2026-12-05",
+      "source": "docs/strategic/CROSS_REPO_FINDINGS_SYNC_2026_12_05.md §1.4",
+      "banner": "Mr Bantjes was not installed as a trustee on 11 Aug 2025: the Master's Letters of Authority naming him are dated 18 Oct 2024. On 11 Aug 2025 the 'Main Trustee' agreement was e-mailed to him."
+    },
+    {
+      "id": "rwd-trust-owned",
+      "pattern": "(?i)(?:\\bRWD\\b|\\bRWW\\b|RegimA Worldwide|Worldwide Distribution|Villa Via)[^\\n]{0,60}(?:(?<!rwd-)Trust[- ]owned|(?<!not )owned by the (?:Faucitt Family )?Trust)|(?<!rwd-)Trust[- ]owned[^\\n]{0,60}(?:\\bRWD\\b|\\bRWW\\b|RegimA Worldwide|Worldwide Distribution|Villa Via)|(?<!rwd-)\\b(?:FFT|Trust)\\b[^\\n]{0,45}\\bown(?:s|ed)\\b[^\\n]{0,20}(?:\\bRWD\\b|\\bRWW\\b|RegimA Worldwide|Worldwide Distribution|Villa Via)|(?:\\bRWD\\b|\\bRWW\\b|RegimA Worldwide|Worldwide Distribution|Villa Via)(?:(?!claim|ever)[^\\n]){0,60}\\btransferred to (?:the )?(?:Faucitt Family )?trust\\b",
+      "must_match": [
+        "| **RWD** | Pty Ltd (Trust-owned) | SOLE | Victim of unallocated expense dumping |",
+        "| **Faucitt Family Trust (FFT)** | Trust | - | Bantjies as hidden trustee; owns RWD and Villa Via |",
+        "- **RegimA Worldwide Distribution (Pty) Ltd** - Trust-owned since 2014 asset transfer",
+        "   - Trust owns Villa Via (Fifth Respondent)",
+        "| **Faucitt Family Trust** | Trust | 003651/2013 | Owns RWD and Villa Via |",
+        "5.1.2 Villa Via is owned by the Faucitt Family Trust (FFT), where the rent extraction therefore benefits the trust",
+        "- Extract funds through trust-owned companies (Villa Via, RegimA Worldwide)",
+        "2. Danie controls Villa Via & RWW (trust-owned)",
+        "- RWW and Villa Via transferred to trust June 18, 2014",
+        "the same year Villa Via and RWD were transferred to the Faucitt Family Trust (2014-06-18)"
+      ],
+      "must_not_match": [
+        "RWD's share ledger of 27 Oct 2023 records Daniel 33, Jacqueline 34 and Peter 33 of the 100 shares.",
+        "The Trust holds a R10,000 claim against Regima Worldwide Distribution (Pty) Ltd, ceded on 10 April 2014.",
+        "The Trust subscribed R9.8M for 5,000 A Ordinary Shares in Ketoni.",
+        "Villa Via Arcadia No 2 CC has two members, Peter and Jacqueline Faucitt.",
+        "### 1.5 RegimA Worldwide Distribution is not owned by the Trust",
+        "| **April 10, 2014** | Memorandum of Agreement signed | RWD claim transferred to trust |",
+        "3. **Transfer Documents:** Was RWD ever formally transferred to trust?",
+        "| `rwd-trust-owned` | New (§1.5) |",
+        "Registered `rwd-trust-owned`: RWD's share ledger records Daniel 33, Jacqueline 34 and Peter 33."
+      ],
+      "correction": "RegimA Worldwide Distribution (Pty) Ltd is not owned by the Faucitt Family Trust. Its share ledger, printed by the company secretary on 27 Oct 2023, records the 100 issued shares as held by Daniel James Faucitt (33), Jacqueline Faucitt (34) and Peter Andrew Faucitt (33) (cogpy/r98kethawk annexure A13). Villa Via Arcadia No 2 CC is a close corporation whose members are Peter and Jacqueline Faucitt. What the Trust holds against RWD is a R10,000 claim ceded to it by a memorandum of agreement of 10 Apr 2014, registered with the Master on 18 Jun 2014 (UPDATED_DRAFTS/analysis-main/FFTR_COMPLETE_DOCUMENTATION.md). That cession is the event of 2014 that older notes describe as RWD and Villa Via being 'transferred to the trust'. No record read shows the Trust holding shares in RWD or a member's interest in Villa Via.",
+      "withdrawn": "2026-12-05",
+      "source": "docs/strategic/CROSS_REPO_FINDINGS_SYNC_2026_12_05.md §1.5",
+      "banner": "RWD is not owned by the Faucitt Family Trust: its share ledger of 27 Oct 2023 records Daniel 33, Jacqueline 34 and Peter 33 of 100 shares, and Villa Via is a CC whose members are Peter and Jacqueline. The Trust holds a R10,000 claim against RWD, not its shares."
+    },
+    {
+      "id": "fy2024-close-dr-6159023",
+      "pattern": "(?<![\\d,.])6[, ]159[, ]023(?:\\.1\\d*)?(?!\\d)|(?<![\\d,.])6159023\\.1\\d*",
+      "must_match": [
+        "| **FY2024 2100/000 close** | **CR 440,961.47** | **DR 6,159,023.12** |",
+        "FY2024 was closed at least twice (CR R440,961.47 vs DR R6,159,023.12)",
+        "its last running balance on 2100/000 is DR 6159023.1181"
+      ],
+      "must_not_match": [
+        "The second FY2024 close is DR R495,911.58 on the trial balance of 19 Feb 2025.",
+        "2100/000 stood at CR R440,961.47 on the trial balance of 27 Nov 2024.",
+        "R16,159,023.12 is another number."
+      ],
+      "correction": "DR R6,159,023.12 is not a close of SLG's FY2024. It is the last running balance on 2100/000 of a general-ledger export headed 'Last Year' (created 19 Feb 2025, 15:43) that holds three accounts and stops at row 1,740 on an unfinished line. The lines after the cut-off come to a net credit of R5,663,111.54 and were not found. FY2024 was closed twice on the trial balances: 2100/000 at CR R440,961.47 (27 Nov 2024) and DR R495,911.58 (19 Feb 2025). Set out in fincosys/erpnext-sync docs/bom_conversion_2021_2025/FY2024_PRINTS_OF_NOVEMBER_2024_AND_FEBRUARY_2025.md; the export's last rows were checked in cogpy/ad-res-j7 on 5 Dec 2026.",
+      "withdrawn": "2026-12-05",
+      "source": "docs/strategic/CROSS_REPO_FINDINGS_SYNC_2026_12_05.md §1.2",
+      "banner": "DR R6,159,023.12 is not a close of SLG's FY2024: it is the last running balance of a ledger export that stops part-way. The two closes are CR R440,961.47 (27 Nov 2024) and DR R495,911.58 (19 Feb 2025)."
+    },
+    {
+      "id": "every-customs-record-names-slg",
+      "pattern": "(?i)(?<!not )every customs record(?: held)? names|named? consignor on every customs record|every customs record(?: held)?[^.\\n]{0,40}(?:SLG|Strategic)[^.\\n]{0,20}consignor",
+      "must_match": [
+        "Every customs record held names SLG as consignor, and DR H's own books stop taking RST bills",
+        "- Every customs record held names Strategic Logistics CC as consignor or exporter.",
+        "claims the input VAT, is named consignor on every customs record, and DR H's own books"
+      ],
+      "must_not_match": [
+        "The customs records of 2017 to 2020 name Strategic Logistics CC as consignor.",
+        "Two SAD 500s of March and April 2025 name RST as exporter.",
+        "Strategic Logistics CC is the manufacturing principal.",
+        "Not every customs record names SLG: the 2017-2020 records do.",
+        "### 1.3 Not every customs record names Strategic as exporter"
+      ],
+      "correction": "Not every customs record names Strategic Logistics CC. The records of 2017 to 2020 do. Two SAD 500 declarations of 2025 name RegimA Skin Treatments CC as exporter (TIN 20583237): MRN JSA202503265980115 of 26 Mar 2025 for RST's invoice IN305076, and MRN JSA202504045221551 of 4 Apr 2025 for IN305079, both small retail exports to Australia (cogpy/fincosys data/documents/accounting/invoices/3 x missing invoices20250606.pdf). The finding that SLG is the manufacturing principal does not rest on the blanket wording and is not changed.",
+      "withdrawn": "2026-12-05",
+      "source": "docs/strategic/CROSS_REPO_FINDINGS_SYNC_2026_12_05.md §1.3",
+      "banner": "Not every customs record names SLG: the 2017-2020 records do, and two SAD 500s of March and April 2025 name RST as exporter. SLG is still the manufacturing principal."
     }
   ]
 }
