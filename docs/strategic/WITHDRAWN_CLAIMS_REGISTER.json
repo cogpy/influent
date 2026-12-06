@@ -1,7 +1,7 @@
 {
   "description": "Claims that were withdrawn or refuted after verification. scripts/check_withdrawn_claims.py fails any pull request that adds a line repeating one of them. A line is allowed when it cites the claim as withdrawn or corrected (see allow_line_markers), or sits on a verbatim or archive path (see allow_paths). Each claim carries must_match and must_not_match. The script refuses to run when a pattern misses a must_match form or matches a must_not_match correction. Add a claim here the day it is withdrawn, with both lists.",
-  "updated": "2026-12-05",
-  "mirror_of": "cogpy/ad-res-j7 docs/strategic/WITHDRAWN_CLAIMS_REGISTER.json (2026-12-05). ad-res-j7 is canonical: add claims there first, then copy.",
+  "updated": "2026-12-06",
+  "mirror_of": "cogpy/ad-res-j7 docs/strategic/WITHDRAWN_CLAIMS_REGISTER.json (2026-12-06). ad-res-j7 is canonical: add claims there first, then copy.",
   "allow_line_markers": "(?i)withdrawn|refuted|\\bfalse\\b|corrected|correction|superseded|do not plead|don.t plead|do not cite|do not repeat|not established|\\bnot a director|struck|~~|⛔|if .{0,20}does(n.t| not) use|not (?:shown to be )?an extraction|not a close\\b|no closing\\b|last[ _]running[ _]balance|blanket wording|bounding the [^.\\n]{0,80}wording",
   "exemption_must_not_match": [
     "The R10.6M extraction was restated by counsel.",
@@ -693,6 +693,27 @@
       "withdrawn": "2026-12-05",
       "source": "docs/strategic/CROSS_REPO_FINDINGS_SYNC_2026_12_05.md §1.3",
       "banner": "Not every customs record names SLG: the 2017-2020 records do, and two SAD 500s of March and April 2025 name RST as exporter. SLG is still the manufacturing principal."
+    },
+    {
+      "id": "main-trustee-letter-names-bantjies",
+      "pattern": "(?i)appoint\\w*\\s+(?:Mr\\.?\\s+|Daniel\\s+|Danie\\s+|Jacobus\\s+|D\\.?\\s?J\\.?\\s+)*Bantj\\w+(?:[\\'’]s)?\\s+as\\s+(?:the\\s+)?[\"“”\\'‘’*]*Main Trustee|communicating\\s+(?:Mr\\.?\\s+|Daniel\\s+|Danie\\s+|Jacobus\\s+|D\\.?\\s?J\\.?\\s+)*Bantj\\w+[\\'’]s\\s+appointment\\s+as\\s+(?:a\\s+)?trustee|(?:Mr\\.?\\s+|Daniel\\s+|Danie\\s+|Jacobus\\s+|D\\.?\\s?J\\.?\\s+)*Bantj\\w+\\s+(?:was\\s+|is\\s+)(?:appointed\\s+|designated\\s+|installed\\s+|made\\s+)?(?:as\\s+)?(?:the\\s+)?[\"“”\\'‘’*]*Main Trustee",
+      "must_match": [
+        "the Applicant and/or his agents executed an agreement appointing Mr Bantjies as \"Main Trustee\" of the Faucitt Family Trust",
+        "procured an agreement designating the Applicant as \"Main Trustee\" of the Faucitt Family Trust and communicating Mr Bantjies's appointment as a trustee thereof",
+        "an agreement appointing Daniel Jacobus Bantjies as 'Main Trustee'",
+        "On 11 August 2025 Bantjies was appointed Main Trustee"
+      ],
+      "must_not_match": [
+        "Rynette emailed signed 'Main Trustee' appointment letter to Bantjies on 11 August 2025",
+        "Trustees: Bantjies (appointed July 2024), Peter Faucitt (designated \"Main Trustee\" August 11, 2025)",
+        "The letter confirms Peter Andrew Faucitt as the Main Trustee and does not name Mr Bantjes.",
+        "On 11 Aug 2025 the 'Main Trustee' agreement was e-mailed to him.",
+        "Jacqui Faucitt signed a document backdating Peter's designation as \"Main Trustee\" to 1 July 2025."
+      ],
+      "correction": "The letter of 11 Aug 2025 (ANNEXURES/JF08/evidence_package_20250811/LetterofAppointment11082025.pdf) confirms Peter Andrew Faucitt as 'Main Trustee' of the Faucitt Family Trust and does not name Mr Bantjes. It prints 'DATE OF APPOINTMENT : 1 JULY 2025' and two signatures hand-dated 11/08/2025. It was e-mailed to Mr Bantjes that day from rynette@regimaskin.co.za, copied to jax@regima.zone, jax@regima.com and pete@regimaskin.co.za. Mr Bantjes is a trustee by the Master's Letters of Authority of 18 Oct 2024; the steps run from 28 Jun 2024.",
+      "withdrawn": "2026-12-06",
+      "source": "docs/strategic/OPEN_ITEMS_FIFTH_PASS_2026_12_06.md §3.1, §3.7",
+      "banner": "The letter of 11 Aug 2025 confirms Peter Faucitt as 'Main Trustee' and does not name Mr Bantjes. Mr Bantjes is a trustee by the Master's Letters of Authority of 18 Oct 2024."
     }
   ]
 }
