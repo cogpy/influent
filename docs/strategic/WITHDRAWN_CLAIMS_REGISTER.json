@@ -1,7 +1,7 @@
 {
   "description": "Claims that were withdrawn or refuted after verification. scripts/check_withdrawn_claims.py fails any pull request that adds a line repeating one of them. A line is allowed when it cites the claim as withdrawn or corrected (see allow_line_markers), or sits on a verbatim or archive path (see allow_paths). Each claim carries must_match and must_not_match. The script refuses to run when a pattern misses a must_match form or matches a must_not_match correction. Add a claim here the day it is withdrawn, with both lists.",
-  "updated": "2026-12-06",
-  "mirror_of": "cogpy/ad-res-j7 docs/strategic/WITHDRAWN_CLAIMS_REGISTER.json (2026-12-06). ad-res-j7 is canonical: add claims there first, then copy.",
+  "updated": "2026-12-10",
+  "mirror_of": "cogpy/ad-res-j7 docs/strategic/WITHDRAWN_CLAIMS_REGISTER.json (2026-12-10). ad-res-j7 is canonical: add claims there first, then copy.",
   "allow_line_markers": "(?i)withdrawn|refuted|\\bfalse\\b|corrected|correction|superseded|do not plead|don.t plead|do not cite|do not repeat|not established|\\bnot a director|struck|~~|⛔|if .{0,20}does(n.t| not) use|not (?:shown to be )?an extraction|not a close\\b|no closing\\b|last[ _]running[ _]balance|blanket wording|bounding the [^.\\n]{0,80}wording",
   "exemption_must_not_match": [
     "The R10.6M extraction was restated by counsel.",
@@ -34,6 +34,7 @@
     "docs/strategic/CONSOLIDATED_INVESTIGATION_REPORT_2026_10_05.md",
     "docs/audit/PHANTOM_STOCK_ROOT_CAUSE",
     ".claude/skills/phantom-stock-forensics/",
+    "evidence/financial/RST_ABSA_4112241409_ELLIOTT_ATTORNEYS_PAYMENTS_2025-08_2026-04.txt",
     "scripts/add_withdrawn_banners.py"
   ],
   "file_globs": [
@@ -714,6 +715,32 @@
       "withdrawn": "2026-12-06",
       "source": "docs/strategic/OPEN_ITEMS_FIFTH_PASS_2026_12_06.md §3.1, §3.7",
       "banner": "The letter of 11 Aug 2025 confirms Peter Faucitt as 'Main Trustee' and does not name Mr Bantjes. Mr Bantjes is a trustee by the Master's Letters of Authority of 18 Oct 2024."
+    },
+    {
+      "id": "elliott-16-payments-478957",
+      "pattern": "(?i)^(?!.*(?:sixteen of|of the seventeen|leaves? (?:it )?out|left out|one short|lacks|omits|16 of the 17|sum to)).*(?<![\\d.,])478[ ,]?957\\.93(?!\\d)",
+      "must_match": [
+        "1. **The Funding Source:** The ABSA payment extract (EVENT_181) records 16 distinct payments from RST to Elliott Attorneys totalling R478,957.93.",
+        "3. Directing the applicant to repay the R478,957.93 improperly extracted from RST for personal legal fees.",
+        "| ABSA Primary (4112241409) | R478,957.93 | 16 |",
+        "- **E3 (p_103):** RST-Elliott Payments (R478,957.93 conflict funding)",
+        "\"description\": \"RST CC paid Elliott Attorneys ZAR 478,957.93 during a period in which Elliott Attorneys acted in litigation involving Jacqueline Faucitt\",",
+        "      \"total\": 478957.93",
+        "RST's ABSA cheque account 4112241409 pays Elliott Attorneys, the applicant's attorneys, sixteen times, R478,957.93, all after the order of 19 August 2025; no fee note held"
+      ],
+      "must_not_match": [
+        "The list that I made on 8 June 2026 (Annexure \"U9\") has sixteen of the seventeen, R478,957.93; it leaves out the payment of R40,592.14 on 8 September 2025.",
+        "The sixteen lines of U9 sum to R478,957.93, and the line that it leaves out makes R519,550.07.",
+        "R478,957.93 (sixteen of RST's payments from ABSA 4112241409, one short of the seventeen to 15 Apr 2026)",
+        "17 payments to Elliott Attorneys, R519,550.07, 25 Aug 2025 - 15 Apr 2026.",
+        "19 payments to Elliott Attorneys, R705,348.68, 25 Aug 2025 - 3 Jun 2026.",
+        "The list of June 2026 lacks R40,592.14 of 8 Sep 2025, which statement 19 prints; its sixteen lines are R478,957.93.",
+        "Opening balance 1,478,957.93 on 1 March 2021."
+      ],
+      "correction": "R478,957.93 is the sum of sixteen of RST's payments to Elliott Attorneys from ABSA 4112241409, taken from a list of 8 June 2026 that leaves out R40,592.14 of 8 Sep 2025. The statements show 17 payments, R519,550.07, 25 Aug 2025 - 15 Apr 2026 (each read on annexure JH27a to the answering affidavit made in Peter Faucitt's name, pages 33, 36, 41, 45, 47, 64, 71, 72, 75, 85, 89), and 19 payments, R705,348.68, to 3 Jun 2026 (statement 28). The gross is not what RST is out of pocket: Peter Faucitt's FNB account 55270018789 paid RST R638,708.48 in seven transfers referenced to Elliott (11 Sep 2025 - 3 Jun 2026), and five payments, R66,640.20 (12 Dec 2025 - 17 Feb 2026), have no matching transfer in the statements read. Do not plead R478,957.93 as the total paid, as 'extracted', or as an amount to be repaid.",
+      "withdrawn": "2026-12-10",
+      "source": "docs/strategic/OPEN_ITEMS_RESOLVED_2026_12_04.md §2; docs/strategic/CROSS_REPO_FINDINGS_SYNC_2026_12_10.md §1.1 (cogpy/r98kethawk revision 13)",
+      "banner": "RST paid Elliott Attorneys 17 times, R519,550.07, to 15 Apr 2026 (19 times, R705,348.68, to 3 Jun 2026), not 16 times, R478,957.93. Peter Faucitt's account repaid RST R638,708.48; five payments, R66,640.20, have no matching transfer. Do not plead the gross as money to be repaid."
     }
   ]
 }
