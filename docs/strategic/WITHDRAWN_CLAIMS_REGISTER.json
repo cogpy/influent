@@ -1,7 +1,7 @@
 {
   "description": "Claims that were withdrawn or refuted after verification. scripts/check_withdrawn_claims.py fails any pull request that adds a line repeating one of them. A line is allowed when it cites the claim as withdrawn or corrected (see allow_line_markers), or sits on a verbatim or archive path (see allow_paths). Each claim carries must_match and must_not_match. The script refuses to run when a pattern misses a must_match form or matches a must_not_match correction. Add a claim here the day it is withdrawn, with both lists.",
-  "updated": "2026-12-10",
-  "mirror_of": "cogpy/ad-res-j7 docs/strategic/WITHDRAWN_CLAIMS_REGISTER.json (2026-12-10). ad-res-j7 is canonical: add claims there first, then copy.",
+  "updated": "2026-12-25",
+  "mirror_of": "cogpy/ad-res-j7 docs/strategic/WITHDRAWN_CLAIMS_REGISTER.json (2026-12-25). ad-res-j7 is canonical: add claims there first, then copy.",
   "allow_line_markers": "(?i)withdrawn|refuted|\\bfalse\\b|corrected|correction|superseded|do not plead|don.t plead|do not cite|do not repeat|not established|\\bnot a director|struck|~~|⛔|if .{0,20}does(n.t| not) use|not (?:shown to be )?an extraction|not a close\\b|no closing\\b|last[ _]running[ _]balance|blanket wording|bounding the [^.\\n]{0,80}wording",
   "exemption_must_not_match": [
     "The R10.6M extraction was restated by counsel.",
@@ -242,9 +242,9 @@
       "must_not_match": [
         "SLG posted manufacture bills from Mar 2022 to 25 Jan 2024 and none in FY2025."
       ],
-      "correction": "Manufacture journals are in SLG's ledgers from 15 Mar 2019 to 25 Jan 2024 wherever a ledger was read: FY2020 70 journals (BILL0274-BILL0343), FY2022 53 seen on the raws account (BILL0401-BILL0456), FY2023 68 (BILL0461-BILL0528), FY2024 67 (BILL0529-BILL0595). No FY2021 ledger was found in the places searched, and FY2025 has none. The conversion leg runs through 7500/000; the 2400/000 recovery account was not used (its sub-accounts 2400/020, /025 and /030 carry 16 lines in FY2023), and RST posted none in FY2024-FY2025. Plead the year without conversion, FY2025, and the unused recovery account, not 'never posted in any year', 'eight years' or 'none before March 2022' (revised 2026-12-05: the earlier text gave Mar 2022 as the first journal; the FY2020 ledger was found on 2 Dec 2026).",
+      "correction": "Manufacture journals are in SLG's ledgers from 15 Mar 2019 to 25 Jan 2024 wherever a ledger was read: FY2020 70 journals (BILL0274-BILL0343), FY2022 60 (BILL0401-BILL0460), FY2023 68 (BILL0461-BILL0528), FY2024 67 (BILL0529-BILL0595). No FY2021 ledger was found in the places searched, and FY2025 has none. The conversion leg runs through 7500/000; the 2400/000 recovery account was not used (its sub-accounts 2400/020, /025 and /030 carry 16 lines in FY2023), and RST posted none in FY2024-FY2025. Plead the year without conversion, FY2025, and the unused recovery account, not 'never posted in any year', 'eight years' or 'none before March 2022' (revised 2026-12-05: the earlier text gave Mar 2022 as the first journal; the FY2020 ledger was found on 2 Dec 2026; revised 2026-12-25: FY2022 read '53 seen on the raws account' until fincosys/erpnext-sync read Strategic's whole FY2022 ledger on 24 Dec 2026 from a mail file, which is not in a repository).",
       "withdrawn": "2026-10-10",
-      "source": "docs/audit/PHANTOM_STOCK_ROOT_CAUSE_ADDENDUM3_2026_10_08.md; docs/strategic/OLX_COMPLETE_SYNC_2026_10_10.md; docs/strategic/CROSS_REPO_FINDINGS_SYNC_2026_12_05.md §1.1 (fincosys/erpnext-sync docs/bom_conversion_2021_2025/README.md)",
+      "source": "docs/audit/PHANTOM_STOCK_ROOT_CAUSE_ADDENDUM3_2026_10_08.md; docs/strategic/OLX_COMPLETE_SYNC_2026_10_10.md; docs/strategic/CROSS_REPO_FINDINGS_SYNC_2026_12_05.md §1.1 (fincosys/erpnext-sync docs/bom_conversion_2021_2025/README.md); docs/strategic/CROSS_REPO_FINDINGS_SYNC_2026_12_25.md §1.2",
       "banner": "SLG posted manufacture journals from at least March 2019 to 25 Jan 2024 (through 7500/000) and none in FY2025; 2400/000 was not used. Do not say 'never posted in any year', 'eight years' or 'none before March 2022'."
     },
     {
@@ -562,10 +562,10 @@
         "SLG made no payment to Prime, CJP or Raptor through FNB for 455 days.",
         "SLG paid Prime R4,140,629.69 from ABSA in FY2025."
       ],
-      "correction": "In FY2025 SLG paid Prime 8 times, R4,140,629.69, from ABSA 4112315016 (statements located: 3–7, 9–14), and its ledger booked R6,044,986.26 of Prime invoices through supplier control. No payment to Prime runs through FNB between 31 Jan 2024 and 30 Apr 2025; that is true of FNB only.",
+      "correction": "In FY2025 SLG paid Prime 8 times, R4,140,629.69, from ABSA 4112315016 (statements located: 3–7, 9–14), and its ledger booked R6,044,986.26 of purchases into finished goods through supplier control, of which at most R4,417,364.75 can be Prime's (revised 2026-12-25: the earlier text called the whole figure Prime's). No payment to Prime runs through FNB between 31 Jan 2024 and 30 Apr 2025; that is true of FNB only.",
       "withdrawn": "2026-11-25",
-      "source": "docs/strategic/SLG_ABSA_PRIME_PAYMENTS_2026_11_25.md",
-      "banner": "SLG did pay Prime in FY2025: R4,140,629.69 from ABSA, with R6,044,986.26 of Prime invoices booked. \"Nothing paid\" is true of FNB only."
+      "source": "docs/strategic/SLG_ABSA_PRIME_PAYMENTS_2026_11_25.md; docs/strategic/CROSS_REPO_FINDINGS_SYNC_2026_12_25.md §1.1",
+      "banner": "SLG did pay Prime in FY2025: R4,140,629.69 from ABSA, and its ledger booked purchases into finished goods that year (R6,044,986.26, not all Prime's). \"Nothing paid\" is true of FNB only."
     },
     {
       "id": "elliott-total-929189",
@@ -741,6 +741,25 @@
       "withdrawn": "2026-12-10",
       "source": "docs/strategic/OPEN_ITEMS_RESOLVED_2026_12_04.md §2; docs/strategic/CROSS_REPO_FINDINGS_SYNC_2026_12_10.md §1.1 (cogpy/r98kethawk revision 13)",
       "banner": "RST paid Elliott Attorneys 17 times, R519,550.07, to 15 Apr 2026 (19 times, R705,348.68, to 3 Jun 2026), not 16 times, R478,957.93. Peter Faucitt's account repaid RST R638,708.48; five payments, R66,640.20, have no matching transfer. Do not plead the gross as money to be repaid."
+    },
+    {
+      "id": "fy2025-6044986-prime-invoices",
+      "pattern": "(?i)6,044,986\\.26`?,? (?:of |in )?(?:Prime|PPM)(?:'s|’s)?(?: Products? Manufacturing(?:'s|’s)?)? (?:tax )?invoices|(?:Prime|PPM|manufactur\\w+) invoices \\(`?R?6,044,986\\.26`?\\)",
+      "must_match": [
+        "The ledger booked R6,044,986.26 of Prime invoices in FY2025.",
+        "R6,044,986.26 of PPM invoices (Purchases, contra 9000/000)",
+        "& booked `R6,044,986.26` Prime invoices in FY2025",
+        "FY2025 manufacturing invoices (`R6,044,986.26`) & payments"
+      ],
+      "must_not_match": [
+        "The ledger booked R6,044,986.26 of purchases into finished goods in FY2025.",
+        "At most R4,417,364.75 of the R6,044,986.26 booked to finished goods can be Prime's.",
+        "1,443,217.78 + 6,044,986.26 + 1,991,249.42 − 810,814.15 − 11,424,961.16"
+      ],
+      "correction": "R6,044,986.26 is every purchase Strategic's FY2025 ledger books to finished goods (7700/000): 140 lines on 57 supplier documents. The lines name products, not suppliers. R1,627,621.51 of it is on 17 documents that the item codes and other records put with other suppliers: Proficos (9, R630,186.31), raw-material suppliers (5, R642,647.70), two copies of RST's invoices IN304944 and IN305026 (R350,486.00) and labels (1, R4,301.50). The other 40 documents, R4,417,364.75, were not tested against Prime's documents, so Prime's share is at most that. Say 'purchases into finished goods', not 'Prime invoices'.",
+      "withdrawn": "2026-12-25",
+      "source": "docs/strategic/CROSS_REPO_FINDINGS_SYNC_2026_12_25.md §1.1 (Strategic's FY2025 general ledger, SHA-256 adb23510…; fincosys/erpnext-sync docs/bom_conversion_2021_2025/)",
+      "banner": "The R6,044,986.26 booked in FY2025 is every purchase into finished goods, not Prime's invoices: at most R4,417,364.75 (40 of 57 documents) can be Prime's."
     }
   ]
 }
